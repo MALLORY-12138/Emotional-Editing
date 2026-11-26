@@ -1,0 +1,23 @@
+appId: com.emotionalediting.desktop
+productName: Emotional Editing
+directories:
+  output: release/desktop
+files:
+  - dist/**/*
+  - desktop-dist/**/*
+  - package.json
+extraMetadata:
+  main: desktop-dist/main.js
+asar: true
+asarUnpack:
+  - node_modules/ffmpeg-static/**
+win:
+  target:
+    - nsis
+    - zip
+  artifactName: Emotional-Editing-${version}-${arch}.${ext}
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
