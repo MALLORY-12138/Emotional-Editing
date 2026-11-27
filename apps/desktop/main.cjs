@@ -10,6 +10,8 @@ function openEditor() {
   window.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
   window.webContents.on("will-navigate", event => event.preventDefault());
   window.once("ready-to-show", () => window.show());
+  const rendererUrl = process.env.ELECTRON_RENDERER_URL;
+  if (rendererUrl) return window.loadURL(rendererUrl);
   return window.loadFile(path.join(__dirname, "../web/dist/index.html"));
 }
 app.setName("Emotional editing");

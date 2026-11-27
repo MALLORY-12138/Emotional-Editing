@@ -1,11 +1,11 @@
-# Reicon 图标替换与桌面体验走查
+# Reicon replacement and desktop experience review
 
-2026-11-27，Windows x64 便携版。
+Reviewed on 2026-11-27 using the Windows x64 portable build.
 
-界面使用 reicon-react 1.2.6 Outline。工具栏和操作控件默认 20px，轨道内 14px，颜色继承当前状态。按钮提供文字或可访问名称，SVG 为装饰元素。品牌标志沿用产品资产。
+The interface uses Reicon React 1.2.6 Outline icons. Toolbars and action controls use 20px icons, while timeline clips use 14px icons. Color inherits from each control state. Buttons retain visible text or accessible names, and SVG elements are marked as decorative. The product mark remains the approved brand asset.
 
-已检查 1480×940 与 1280×720 桌面窗口，无横向溢出，AI 输入区域可见。截图见 reicon-1480.png 和 reicon-1280.png。确认导航图标、对齐方向、静音、播放/暂停、撤销/重做、导出及 AI 建议卡图标语义。
+The desktop shell was checked at 1480×940 and 1280×720. Neither size produces horizontal page overflow, and the AI composer remains visible. Navigation, text alignment, mute, playback, undo/redo, export, suggestion cards, and quick-action icons have distinct meanings.
 
-修复了原先前后跳转按钮缺少可访问名称的问题，播放控件触控区域至少 30px。键盘播放头 Home/End 定位、播放/暂停切换、滤镜选择和应用建议后撤销已通过实际 Electron 窗口验证。TypeScript 和便携版构建通过。
+Playback controls provide at least a 30px target. Keyboard Home/End seeking, play/pause, color-grade selection, suggestion application, and undo were verified in the packaged Electron window. Type checking and portable packaging passed.
 
-现有体验限制：媒体编辑状态未持久化；AI 反馈为演示逻辑；导出为 JSON。较矮窗口中的属性栏和素材库通过独立滚动访问。Reicon 的 use client 指令在 Vite 构建中产生忽略提示，运行检查未出现页面异常。
+Current demo constraints include session-only edit state, deterministic AI responses, and JSON-only export. Short windows use independent scrolling for the property panel and media library. Vite reports ignored `use client` directives from the Reicon package during bundling; packaged runtime checks show no corresponding page errors.

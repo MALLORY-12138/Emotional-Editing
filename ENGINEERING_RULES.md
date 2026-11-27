@@ -114,8 +114,8 @@ Dependencies with GPL, AGPL, SSPL, BSL, noncommercial, research-only, or unclear
 
 ## 7. Frontend and contract rules
 
-- The UI language is Simplified Chinese; product name is `Emotional editing`.
-- English typography prefers Helvetica; Chinese typography prefers bundled Source Han Sans with its license included.
+- The UI language is English; product name is `Emotional editing`.
+- UI typography prefers Inter with Helvetica and Arial fallbacks. Brand typography follows the design specification.
 - Product-facing text must not expose upstream repository names, CLI implementation details, stack traces, or raw engine errors.
 - Accessibility names, keyboard behavior, loading states, and error recovery are part of feature completion.
 - Mock responses must conform to the same runtime schemas as real responses.

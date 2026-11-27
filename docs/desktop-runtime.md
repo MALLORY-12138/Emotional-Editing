@@ -1,3 +1,5 @@
-# Windows 内测构建
+# Windows preview build
 
-桌面前端采用 Electron 加载 Vite 的相对路径构建。窗口使用沙盒和上下文隔离，页面通过本地文件访问素材。选择目录式便携构建，以便在没有 Node.js 的 Windows x64 机器上使用相同渲染器。构建脚本复用锁定的 Electron 运行时，并随附原始许可证。发布安装器、签名和自动更新需单独决策。回退可从对应版本源码和锁文件重建旧目录。
+The Electron shell loads the relative Vite build with sandboxing and context isolation enabled. A portable directory supports the same renderer on Windows x64 machines without Node.js. The packaging script reuses the pinned Electron runtime and preserves its original license files.
+
+Installer generation, code signing, and automatic updates require separate release decisions. A previous build can be reproduced from its source revision and lockfile.

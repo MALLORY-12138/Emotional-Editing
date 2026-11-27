@@ -1,25 +1,32 @@
-# Emotional editing 桌面端
+# Emotional editing desktop
 
-## 运行
+## Run
 
-Windows x64 上使用 Node.js 24 和 npm。在仓库根目录执行：
+Use Node.js 24 and npm on Windows x64. From the repository root, run:
 
 ```powershell
 npm ci
 npm start
 ```
 
-启动时会检查 TypeScript、构建 React，并在 Electron 窗口内加载本地页面。完成一次构建后可用 `npm run desktop` 直接打开。生成独立运行目录使用 `npm run package:win`，双击 `release/win-x64/Emotional editing.exe` 启动，移动时需保留整个目录。
+The start command type-checks the project, builds the React renderer, and opens it in Electron. After a successful build, `npm run desktop` opens the existing build directly. Use `npm run package:win` to create the portable directory, then launch `release/win-x64/Emotional editing.exe`. Keep the complete directory together when moving it to another machine.
 
-## 编辑器
+## Editor
 
-启动项目为 Outfit Check pt.07。左栏调整文字、音频、效果和滤镜，中间预览区下方为四轨时间轴，右栏提供 AI 导演建议。选择片段后可以拖动位置，点击或拖动时间刻度可定位。时间轴聚焦时，方向键前后移动 0.1 秒，Shift 加方向键移动 1 秒，Home 和 End 跳到边界。预览支持 Esc 返回。导入的媒体仅在当前会话中本地读取。
+The demo opens the `Outfit Check pt.07` project. The left panel controls text, audio, effects, and color grades. The center contains a portrait preview and four-track timeline. The right panel contains AI Director suggestions and the prompt composer.
 
-AI 建议和提示词反馈为确定性演示逻辑。导出生成剪辑决策 JSON。工程未集成视频编码或在线模型。
+Clips can be moved within their tracks. Click or drag the ruler to seek. When the timeline ruler has focus, use the arrow keys for 0.1-second steps, Shift with an arrow key for one-second steps, and Home or End for the timeline boundaries. Escape closes the expanded preview. Imported media remains local to the current app session.
 
-## 文件
+AI suggestions and prompt responses use deterministic demo behavior. Export produces an edit-decision JSON file. Video encoding and online model integrations are outside the current demo.
 
-- [设计索引及 Figma 源稿](docs/design/README.md)
-- [React 编辑器](apps/web/src/outfit.tsx) 与 [时间轴组件](apps/web/src/OutfitTimeline.tsx)
-- [Electron 入口](apps/desktop/main.cjs)
-- [工程规范](ENGINEERING_RULES.md) 与 [依赖登记](third_party/REGISTRY.md)
+## Key files
+
+- [Design index and Figma sources](docs/design/README.md)
+- [React editor](apps/web/src/outfit.tsx) and [timeline component](apps/web/src/OutfitTimeline.tsx)
+- [Electron entry point](apps/desktop/main.cjs)
+- [Engineering rules](ENGINEERING_RULES.md) and [dependency registry](third_party/REGISTRY.md)
+- [Frontend and backend development workflow](docs/development-workflow.md)
+
+## Live desktop review
+
+Use `npm run dev` during UI work. Vite updates the renderer as source files change. Use `npm run desktop:dev` in a second terminal to open Electron against the development server. The production path remains `npm run package:win`, followed by launching the generated executable for final verification.

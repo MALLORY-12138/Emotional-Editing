@@ -14,21 +14,21 @@ const initial = ["front", "stand", "sweater", "back"].map((n, i) => ({
 const suggestions = [
   [
     "＋",
-    "调整穿搭展示顺序",
-    "先展示整体造型，再切入服装细节",
+    "Clarify Outfit Sequence",
+    "Show the full look before moving into outfit details",
     "00:04 – 0:15",
   ],
   [
     "◉",
-    "减弱背景干扰",
-    "有一段镜头的背景动作较明显",
+    "Reduce Visual Distraction",
+    "One clip contains noticeable background movement",
     "0:12 – 0:15",
   ],
   [
     "◴",
-    "平衡镜头时长",
-    "有两段镜头的停留时间较长",
-    "每段 ±0.5 秒",
+    "Balance Clip Duration",
+    "Two clips hold longer than the others",
+    "±0.5 sec per clip",
   ],
 ];
 const time = (n: number) =>
@@ -58,7 +58,7 @@ function Editor() {
   const [history, record] = useState<number[][]>([[]]),
     [cursor, setCursor] = useState(0),
     [prompt, ask] = useState(
-      "开头能让观众停下来吗？",
+      "Is the opening strong enough to stop the scroll?",
     ),
     [response, reply] = useState(""),
     [muted, mute] = useState(false);
@@ -78,7 +78,7 @@ function Editor() {
     [strength, setStrength] = useState(20),
     [volume, setVolume] = useState(70);
   const [sound, setSound] = useState({
-      name: "律动循环",
+      name: "Studio Loop",
       src: asset("studio.wav"),
     }),
     audio = useRef<HTMLAudioElement>(null);
@@ -289,13 +289,13 @@ function Editor() {
         >
           <Icon name="redo"/>
         </button>
-        <button onClick={() => expand(!preview)}><Icon name="play"/> 预览</button>
+        <button onClick={() => expand(!preview)}><Icon name="play"/> Preview</button>
         <button
           className="export"
-          title="导出剪辑决策 JSON 文件"
+          title="Export edit decisions as JSON"
           onClick={exportProject}
         >
-          <Icon name="upload"/> 导出
+          <Icon name="upload"/> Export
         </button>
         <img className="avatar" src={asset("avatar.png")} alt="Profile" />
       </header>
@@ -309,7 +309,7 @@ function Editor() {
       </nav>
       <aside className="left">
         <section className="settings">
-          <h3>{uiName(tool)}设置</h3>
+          <h3>{uiName(tool)} Settings</h3>
           {tool === "Text" ? (
             <>
               <select
@@ -327,8 +327,8 @@ function Editor() {
                   value={weight}
                   onChange={(e) => setWeight(e.target.value)}
                 >
-                  <option value="Regular">常规</option>
-                  <option value="Bold">粗体</option>
+                  <option value="Regular">Regular</option>
+                  <option value="Bold">Bold</option>
                 </select>
                 <label>
                   Aa{" "}
@@ -350,7 +350,7 @@ function Editor() {
                 >
                   {["normal", "1", "1.25", "1.5", "2"].map((n) => (
                     <option key={n} value={n}>
-                      {n === "normal" ? "自动行高" : n + " 倍行高"}
+                      {n === "normal" ? "Auto leading" : n + "× leading"}
                     </option>
                   ))}
                 </select>
@@ -369,7 +369,7 @@ function Editor() {
                   %
                 </label>
               </div>
-              <h4>对齐</h4>
+              <h4>Alignment</h4>
               <div className="row">
                 {(["left", "center", "right"] as const).map((n, i) => (
                   <button
@@ -382,7 +382,7 @@ function Editor() {
                   </button>
                 ))}
               </div>
-              <h4>外观</h4>
+              <h4>Appearance</h4>
               <div className="pair">
                 <label>
                   <input
@@ -416,7 +416,7 @@ function Editor() {
                 />
                 {opacity}%
               </label>
-              <h4>文字效果</h4>
+              <h4>Text Effects</h4>
               <div className="pair">
                 {["Halo", "Shadow"].map((n) => (
                   <button
@@ -442,10 +442,10 @@ function Editor() {
             </>
           ) : tool === "Audio" ? (
             <>
-              <h4>音轨</h4>
+              <h4>Soundtrack</h4>
               <p>{sound.name}</p>
               <label className="sound-file">
-                替换音频
+                Replace Audio
                 <input
                   type="file"
                   accept="audio/*"
@@ -459,9 +459,9 @@ function Editor() {
                   }}
                 />
               </label>
-              <h4>混音</h4>
+              <h4>Mix</h4>
               <label className="level">
-                音量
+                Volume
                 <input
                   aria-label="Volume"
                   type="range"
@@ -475,12 +475,12 @@ function Editor() {
                 aria-pressed={muted}
                 onClick={() => mute(!muted)}
               >
-                {muted ? "取消静音" : "静音"}
+                {muted ? "Unmute" : "Mute"}
               </button>
             </>
           ) : tool === "Effects" ? (
             <>
-              <h4>镜头效果</h4>
+              <h4>Clip Effect</h4>
               <select
                 aria-label="Clip effect"
                 value={fx}
@@ -491,7 +491,7 @@ function Editor() {
                 ))}
               </select>
               <label className="level">
-                强度
+                Strength
                 <input
                   aria-label="Strength"
                   type="range"
@@ -504,7 +504,7 @@ function Editor() {
             </>
           ) : (
             <>
-              <h4>色彩风格</h4>
+              <h4>Color Grade</h4>
               <select
                 aria-label="Color grade"
                 value={filter}
@@ -515,7 +515,7 @@ function Editor() {
                 ))}
               </select>
               <label className="level">
-                浓度
+                Intensity
                 <input
                   aria-label="Intensity"
                   type="range"
@@ -530,8 +530,8 @@ function Editor() {
         </section>
         <section className="library">
           <div className="heading">
-            <h3>素材库</h3>
-            <button onClick={() => file.current?.click()}><Icon name="plus"/> 导入素材</button>
+            <h3>Media Library</h3>
+            <button onClick={() => file.current?.click()}><Icon name="plus"/> Import Media</button>
           </div>
           <input
             ref={file}
@@ -633,7 +633,7 @@ function Editor() {
             </div>
             {preview && (
               <button className="close" onClick={() => expand(false)}>
-                关闭 <Icon name="close"/>
+                Close <Icon name="close"/>
               </button>
             )}
           </div>
@@ -656,7 +656,7 @@ function Editor() {
                 <Icon name={muted?"mute":"volume"}/>
               </button>
               <span>
-                <button aria-label="后退一秒" onClick={() => scrub(Math.max(0, position - 1))}>
+                <button aria-label="Step back one second" onClick={() => scrub(Math.max(0, position - 1))}>
                   <Icon name="previous"/>
                 </button>
                 <button
@@ -668,7 +668,7 @@ function Editor() {
                 >
                   <Icon name={playing?"pause":"play"}/>
                 </button>
-                <button aria-label="前进一秒" onClick={() => scrub(Math.min(duration, position + 1))}>
+                <button aria-label="Step forward one second" onClick={() => scrub(Math.min(duration, position + 1))}>
                   <Icon name="next"/>
                 </button>
               </span>
@@ -703,14 +703,13 @@ function Editor() {
       </article>
       <section className="director">
         <div className="heading">
-          <h3><Icon name="magic"/> AI 导演</h3>
+          <h3><Icon name="magic"/> AI Director</h3>
           <strong><Icon name="coins"/> 432</strong>
         </div>
         <div className="advice">
           <p>
-            开头和结尾都传达出轻松、自信的穿搭氛围。
-            调整镜头顺序和节奏，可以让观众更清楚地看到
-            每一处穿搭细节。
+            The opening and closing feel relaxed and confident. Refine the shot
+            order and pacing so viewers can read every outfit detail clearly.
           </p>
           {suggestions.map(([icon, title, desc, range], i) => (
             <div className="suggestion" key={title}>
@@ -721,7 +720,7 @@ function Editor() {
               </div>
               <label>{range}</label>
               <button onClick={() => toggle(i)}>
-                {applied.includes(i) ? "撤销" : "应用"}
+                {applied.includes(i) ? "Undo" : "Apply"}
               </button>
             </div>
           ))}
@@ -730,11 +729,11 @@ function Editor() {
         <footer>
           <div className="quick">
             {[
-              "智能修剪",
-              "添加配乐",
-              "添加效果",
-              "生成字幕",
-              "自动聚焦",
+              "Smart Trim",
+              "Add Music",
+              "Add Effects",
+              "Generate Captions",
+              "Auto Focus",
             ].map((n, i) => (
               <button key={n} onClick={() => ask(n)}>
                 <Icon name={["cut","music","magic","text","focus"][i]}/>　{n}
@@ -746,9 +745,9 @@ function Editor() {
               e.preventDefault();
               if (prompt.trim())
                 reply(
-                  "请结合上方三条建议，检查「" +
+                  "Review the three suggestions above for “" +
                     prompt.trim() +
-                    "」。",
+                    "”.",
                 );
             }}
           >

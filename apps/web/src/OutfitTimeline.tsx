@@ -50,7 +50,7 @@ export function Timeline({
     <section className="cut-timeline">
       <div className="cut-tools">
         <strong>
-          时间轴{" "}
+          Timeline{" "}
           <span className="cut-clock">
             {Math.floor(position / 60)
               .toString()
@@ -59,7 +59,7 @@ export function Timeline({
           </span>
         </strong>
         <label>
-          缩放{" "}
+          Zoom{" "}
           <input
             type="range"
             aria-label="Timeline zoom"
